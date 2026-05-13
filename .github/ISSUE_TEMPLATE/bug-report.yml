@@ -1,0 +1,63 @@
+name: Bug report
+description: Something visually broken in Copia Dark on app.copia.io
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Before filing, please:
+        1. Confirm you are on the **latest** Copia Dark `@version` and the latest Stylus extension version.
+        2. Temporarily **disable other userstyles** that target `app.copia.io` to rule out conflicts.
+        3. If a Copia UI update is the trigger, prefer the **Selector broken** template instead.
+  - type: input
+    id: copia-version
+    attributes:
+      label: Copia Dark version (`@version`)
+      description: Visible in the Stylus extension UI for this style.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & version
+      placeholder: "Firefox 132.0.1 / Chrome 130.0.6723.91 / Edge 130.0.2849.46"
+    validations:
+      required: true
+  - type: input
+    id: stylus-version
+    attributes:
+      label: Stylus extension version
+      placeholder: "1.5.42"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 / Fedora 42 / macOS 15.1"
+    validations:
+      required: true
+  - type: textarea
+    id: page-url
+    attributes:
+      label: Affected page pattern on app.copia.io
+      description: Paste the URL **pattern** (e.g., `app.copia.io/repos/.../diff`), not your specific project path.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: What did you expect to see, and what did you actually see?
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (highly recommended)
+      description: |
+        Drag-drop a screenshot showing the bug. **Please redact any proprietary content** —
+        vendor names, customer names, real PLC code, project IDs, or anything covered by
+        an NDA. Blur or crop before uploading.

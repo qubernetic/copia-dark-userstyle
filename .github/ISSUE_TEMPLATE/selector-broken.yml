@@ -1,0 +1,54 @@
+name: Selector broken (Copia UI update)
+description: Copia shipped a UI change and a previously-working selector no longer matches
+title: "[selector]: "
+labels: ["bug", "selector-broken"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template **specifically** when Copia Automation has shipped a UI update
+        that broke one or more selectors in the theme. Triage urgency is different from
+        a general visual bug — fixes typically ship as `hotfix/*` on `main`.
+
+        For visual issues unrelated to a Copia release, use the **Bug report** template.
+  - type: input
+    id: noticed-date
+    attributes:
+      label: When did you first notice the break?
+      placeholder: "2026-05-10"
+    validations:
+      required: true
+  - type: textarea
+    id: what-broke
+    attributes:
+      label: What is no longer styled correctly?
+      placeholder: "Sidebar background reverted to white. Diff view line numbers lost contrast. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: page-url
+    attributes:
+      label: Affected page pattern(s)
+    validations:
+      required: true
+  - type: input
+    id: copia-version
+    attributes:
+      label: Copia Dark version in use
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: devtools-selector
+    attributes:
+      label: New selector (if you have it)
+      description: |
+        If you have inspected the element in DevTools, paste the **new** selector or class
+        name that replaced the old one. This dramatically speeds up the fix.
+      render: css
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Before/after screenshots (very helpful)
+      description: |
+        Redact any proprietary content before uploading.

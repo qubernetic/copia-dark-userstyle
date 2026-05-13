@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a new component to style, a variant, or a behavior change
+title: "[feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like styled or changed?
+      placeholder: "The Copia Repo Settings page is currently unstyled — bright white. Would be great to ..."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why? (use case)
+      description: What pain does this solve, and how often do you hit it?
+    validations:
+      required: true
+  - type: textarea
+    id: page-url
+    attributes:
+      label: Affected page pattern(s), if applicable
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Workarounds, other userstyles, or browser settings you tried.
