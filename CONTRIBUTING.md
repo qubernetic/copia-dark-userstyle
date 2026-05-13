@@ -18,26 +18,30 @@ For private security issues, see [`SECURITY.md`](SECURITY.md).
 
 ## Development setup
 
-Requirements:
+This project is developed inside a Docker container so the host stays free of dev dependencies. See [ADR 0002](docs/adr/0002-containerized-dev-workflow.md) for rationale.
 
-- **Node 24 LTS** (or newer in the 24.x line)
-- **npm** (bundled with Node)
+Requirements (on the host):
+
+- **Docker** (or Podman with docker-compatibility) + the **Compose v2** plugin
+- [**just**](https://just.systems/man/en/chapter_4.html)
+- Optional: [**direnv**](https://direnv.net/docs/installation.html)
 - A **Stylus** browser extension for live testing
 
 ```sh
 git clone https://github.com/qubernetic/copia-dark-userstyle.git
 cd copia-dark-userstyle
-npm ci                       # reproducible install from package-lock.json
-npm run build                # bundle src/ → dist/copia-dark.user.css
-npm run lint                 # stylelint check
-npm run verify               # what CI runs: lint + build + dist drift check
+just setup                   # build image + install deps in a named volume
+just verify                  # what CI runs: lint + build + dist drift check
 ```
+
+If you prefer a bare-host install (no container), Node 24+ and `npm ci && npm run verify` also work — `package.json` scripts are container-agnostic and `just` is a thin facade over them.
 
 ### Local testing with Stylus
 
-1. `npm run watch` — incremental rebuild on src/ changes
-2. In the Stylus extension, create a new style and paste `dist/copia-dark.user.css`, or use Stylus's "Edit file" feature pointed at your local clone (browser-dependent)
-3. Visit [app.copia.io](https://app.copia.io) — changes apply on save
+1. `just dev` — start the persistent container.
+2. `just watch` — incremental rebuild on src/ changes.
+3. In the Stylus extension, create a new style and paste `dist/copia-dark.user.css`, or use Stylus's "Edit file" feature pointed at your local clone (browser-dependent).
+4. Visit [app.copia.io](https://app.copia.io) — changes apply on save.
 
 ## Git workflow
 
@@ -57,7 +61,7 @@ Quick rules:
 ## CSS conventions
 
 - **Modern CSS only** — CSS custom properties, native nesting, `@layer`. No Sass/Less/Stylus preprocessor. PostCSS is bundling-only.
-- **stylelint** with `stylelint-config-standard` — auto-fixed via `npm run lint:fix`.
+- **stylelint** with `stylelint-config-standard` — auto-fixed via `just lint-fix`.
 - **No `!important`** unless overriding Copia's inline styles. Document each with a `/* !important: Copia inlines this on .foo */` comment.
 - **No `outline: none`.** Ever. If Copia stripped focus indicators, we restore them.
 - **One partial per concern**: `_palette.css`, `_layout.css`, `_components.css`, `_diff-view.css`, `_syntax.css`, ... Keep each under ~300 lines.
@@ -68,9 +72,9 @@ Quick rules:
 The palette is **derived**, not authored. Source of truth is `references/copia-design-tokens.json`, extracted from `docs.copia.io`.
 
 ```sh
-npm run extract-tokens       # Playwright scrape docs.copia.io → JSON
-npm run generate-palette     # JSON → src/_palette.css
-npm run build                # bundle src/ → dist/
+just extract-tokens          # Playwright scrape docs.copia.io → JSON
+just generate-palette        # JSON → src/_palette.css
+just build                   # bundle src/ → dist/
 ```
 
 Open an issue (`chore(palette): refresh from docs.copia.io`), create a `feature/<issue>-refresh-palette` branch, commit all four artefacts together (`references/copia-design-tokens.json`, `references/docs-dark-screenshot.png`, `src/_palette.css`, `dist/copia-dark.user.css`).
@@ -81,8 +85,8 @@ Auth-gated content (logged-in pages) requires Playwright session capture:
 
 ```sh
 cp .env.example .env         # configure paths
-npm run auth-setup           # opens headed browser; you complete SSO + 2FA once
-npm run inspect              # headless; dumps HTML + screenshots to samples/
+just auth-setup              # opens headed browser; you complete SSO + 2FA once
+just inspect                 # headless; dumps HTML + screenshots to samples/
 ```
 
 `auth/` (Playwright storage state) and `samples/` (captured DOM and PNGs) are **gitignored** — they may contain proprietary Copia content. Do not commit, and verify the `.gitignore` entries are intact if you fork.
