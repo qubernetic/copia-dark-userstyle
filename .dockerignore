@@ -1,0 +1,36 @@
+# Anything not needed inside the dev container.
+# Bind-mounted via docker-compose.dev.yaml at runtime — image is for cache only.
+
+.git/
+.github/
+
+node_modules/
+dist/
+
+auth/
+samples/
+
+# Transient working notes
+HANDOFF.md
+STARTER-PROMPT.md
+
+# Env files (mounted at runtime if needed)
+.envrc
+.env
+.env.local
+.env.*.local
+
+# Playwright artifacts
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.log

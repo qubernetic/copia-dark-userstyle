@@ -12,6 +12,9 @@ _dist/
 .env.local
 .env.*.local
 
+# direnv (use .envrc.example as template) — may contain secrets or host-local paths
+.envrc
+
 # Playwright authentication state — contains live session cookies, never commit
 auth/
 
