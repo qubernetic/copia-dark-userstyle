@@ -123,16 +123,19 @@ Hybrid strategy:
 
 ### 11. Phased implementation
 
-| # | Issue title | Branch | Adds |
-|---|---|---|---|
-| 1 | `chore: set up npm + PostCSS build pipeline` | `feature/1-build-pipeline` | `package.json`, `postcss.config.mjs`, `scripts/build.mjs`, `.stylelintrc.json`, `.github/workflows/ci.yml`, stub `src/copia-dark.user.css`, stub `dist/copia-dark.user.css` |
-| 2 | `feat(palette): extract design tokens from docs.copia.io` | `feature/2-design-tokens` | `scripts/extract-tokens.mjs`, `scripts/generate-palette.mjs`, `references/copia-design-tokens.json`, `references/docs-dark-screenshot.png`, `references/EXTRACTION.md`, generated `src/_palette.css` |
-| 3 | `chore: scaffold Playwright + .env for app inspection` | `feature/3-app-inspection` | Playwright install + config, `scripts/auth-setup.mjs`, `scripts/inspect.mjs`, `.env.example` |
-| 4 | `feat(login): style SSO login page` | `feature/4-login-page` | First real CSS — login page is the only publicly accessible Copia page (Phase A capture) |
-| 5+ | `feat(<area>): style <area>` | `feature/N-<area>` | Dashboard → repo file tree → **diff view** → settings → PR view → modal (capture-driven order) |
-| release | `chore: prepare release v0.1.0` | `release/0.1.0` | Version bump + CHANGELOG move from Unreleased → tagged section |
+> **Amended 2026-05-13 by [ADR 0002](0002-containerized-dev-workflow.md)** — row #2 inserted for the containerized dev workflow; subsequent rows renumbered. GitHub issue numbers diverge from row numbers because Issue #1 and PR #2 already consumed slots 1 and 2 in GitHub's sequence.
 
-Capture wishlist priority after PR #4: dashboard → repo file tree → **diff view (most important)** → PR / code review → settings → modal.
+| # | GH issue | Title | Branch | Adds |
+|---|---|---|---|---|
+| 1 | #1 | `chore: set up npm + PostCSS build pipeline` | `feature/1-build-pipeline` | `package.json`, `postcss.config.mjs`, `scripts/build.mjs`, `.stylelintrc.json`, `.github/workflows/ci.yml`, stub `src/copia-dark.user.css`, stub `dist/copia-dark.user.css` |
+| 2 | #3 | `chore: add containerized dev workflow (Docker + just) for Aurora-DX` | `feature/3-containerized-dev-workflow` | `Dockerfile`, `docker-compose.yml`, `docker-compose.dev.yaml`, `.dockerignore`, `justfile`, `.devcontainer/devcontainer.json`, `.envrc.example`, `docs/adr/0002-containerized-dev-workflow.md`. See [ADR 0002](0002-containerized-dev-workflow.md). |
+| 3 | TBD | `feat(palette): extract design tokens from docs.copia.io` | `feature/N-design-tokens` | `scripts/extract-tokens.mjs`, `scripts/generate-palette.mjs`, `references/copia-design-tokens.json`, `references/docs-dark-screenshot.png`, `references/EXTRACTION.md`, generated `src/_palette.css` |
+| 4 | TBD | `chore: scaffold Playwright + .env for app inspection` | `feature/N-app-inspection` | Playwright install + config, `scripts/auth-setup.mjs`, `scripts/inspect.mjs`, `.env.example` |
+| 5 | TBD | `feat(login): style SSO login page` | `feature/N-login-page` | First real CSS — login page is the only publicly accessible Copia page (Phase A capture) |
+| 6+ | TBD | `feat(<area>): style <area>` | `feature/N-<area>` | Dashboard → repo file tree → **diff view** → settings → PR view → modal (capture-driven order) |
+| release | TBD | `chore: prepare release v0.1.0` | `release/0.1.0` | Version bump + CHANGELOG move from Unreleased → tagged section |
+
+Capture wishlist priority after PR for row #5 (login): dashboard → repo file tree → **diff view (most important)** → PR / code review → settings → modal.
 
 ## Consequences
 
