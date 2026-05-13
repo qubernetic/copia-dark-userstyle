@@ -1,0 +1,14 @@
+services:
+  node:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+      - node-modules-cache:/app/node_modules
+      - npm-cache:/root/.npm
+    command: ["sleep", "infinity"]
+
+volumes:
+  node-modules-cache:
+  npm-cache:

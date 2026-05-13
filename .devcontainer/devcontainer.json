@@ -1,0 +1,21 @@
+{
+  "name": "Copia Dark Userstyle",
+  "dockerComposeFile": ["../docker-compose.yml", "../docker-compose.dev.yaml"],
+  "service": "node",
+  "workspaceFolder": "/app",
+  "postCreateCommand": "git config --global --add safe.directory /app && npm ci",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "stylelint.vscode-stylelint",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "stylelint.validate": ["css"],
+        "css.validate": false,
+        "editor.formatOnSave": false,
+        "security.workspace.trust.startupPrompt": "never"
+      }
+    }
+  }
+}

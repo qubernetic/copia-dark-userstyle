@@ -1,0 +1,10 @@
+# direnv template — copy to .envrc and adjust. .envrc is gitignored.
+
+export COMPOSE_PROJECT_NAME=copia-dark-userstyle
+
+# Optional: pin the host UID/GID for bind-mounted file ownership.
+# export UID
+# export GID
+
+# Auth / inspection scripts (used by future feature/4 Playwright work).
+# export COPIA_LOGIN_URL=https://app.copia.io/user/login/sso
