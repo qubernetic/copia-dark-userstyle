@@ -1,0 +1,16 @@
+/* ==UserStyle==
+@name           Copia Dark
+@namespace      github.com/qubernetic
+@version        0.0.0
+@description    Unofficial brand-consistent dark theme for Copia Automation (app.copia.io)
+@author         Csaba Biró <info@qubernetic.com>
+@license        AGPL-3.0-only
+@homepageURL    https://github.com/qubernetic/copia-dark-userstyle
+@supportURL     https://github.com/qubernetic/copia-dark-userstyle/issues
+@updateURL      https://raw.githubusercontent.com/qubernetic/copia-dark-userstyle/main/dist/copia-dark.user.css
+==/UserStyle== */
+
+@-moz-document domain("app.copia.io") {
+
+  /* Real rules land in subsequent feature PRs. */
+}

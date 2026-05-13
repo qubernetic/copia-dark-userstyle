@@ -1,0 +1,34 @@
+{
+  "name": "copia-dark-userstyle",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Unofficial brand-consistent dark theme for Copia Automation (app.copia.io) — Stylus userstyle",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qubernetic/copia-dark-userstyle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qubernetic/copia-dark-userstyle/issues"
+  },
+  "homepage": "https://github.com/qubernetic/copia-dark-userstyle#readme",
+  "author": "Csaba Biró <info@qubernetic.com>",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "lint": "stylelint \"src/**/*.css\"",
+    "lint:fix": "stylelint \"src/**/*.css\" --fix",
+    "verify": "npm run lint && npm run build && git diff --exit-code dist/"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.14",
+    "postcss-import": "^16.1.1",
+    "stylelint": "^17.11.0",
+    "stylelint-config-standard": "^40.0.0",
+    "usercss-meta": "^0.12.0"
+  }
+}
